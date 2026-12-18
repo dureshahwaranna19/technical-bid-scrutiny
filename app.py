@@ -17,7 +17,7 @@ from PIL import Image
 
 st.set_page_config(
     page_title="Technical Bid Scrutiny",
-    page_icon="🧾",
+    page_icon="🛡️",
     layout="wide",
 )
 
@@ -477,64 +477,182 @@ def build_workbook(rows: List[Dict[str, Any]], project_name: str) -> bytes:
 
 
 # ---------------------------------------------------------------------------
-# User interface: single page, no API/model sidebar controls.
+# User interface: refreshed, friendly engineering dashboard.
 # ---------------------------------------------------------------------------
 
-st.title("🧾 Technical Bid Scrutiny")
-st.caption(
-    "AI-assisted, evidence-traceable technical compliance assessment"
-)
+st.markdown("""
+<style>
+    :root {
+        --ink: #17243a;
+        --muted: #68778c;
+        --navy: #17365d;
+        --blue: #2563eb;
+        --pale: #eef5ff;
+        --line: #dce5f0;
+        --surface: #ffffff;
+    }
+    .stApp {
+        background: linear-gradient(180deg, #f5f8fc 0%, #f8fafc 48%, #f3f6fa 100%);
+        color: var(--ink);
+    }
+    [data-testid="stHeader"] { background: rgba(245,248,252,0.86); }
+    .block-container {
+        max-width: 1420px;
+        padding-top: 2.2rem;
+        padding-bottom: 3rem;
+    }
+    .brand-row {
+        display: flex; align-items: center; gap: 18px;
+        margin: 0 0 5px 0;
+    }
+    .brand-mark {
+        width: 62px; height: 62px; flex: 0 0 62px;
+        display: grid; place-items: center;
+        border-radius: 18px;
+        background: linear-gradient(145deg, #17365d, #2563eb);
+        box-shadow: 0 9px 22px rgba(37,99,235,.18);
+    }
+    .brand-title {
+        color: #17243a; font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 750; letter-spacing: -1.3px; line-height: 1.12;
+        margin: 0;
+    }
+    .brand-subtitle { color: #68778c; font-size: 1.02rem; margin: 7px 0 0 0; }
+    .hero-note {
+        background: linear-gradient(105deg, #eaf2ff, #f1f6ff);
+        border: 1px solid #d8e6fb; border-left: 4px solid #3478df;
+        border-radius: 13px; padding: 17px 20px; margin: 23px 0 24px 0;
+        color: #29496f; font-size: 1rem; line-height: 1.6;
+    }
+    .section-kicker {
+        color: #3972c6; font-size: .75rem; font-weight: 750;
+        letter-spacing: .11em; text-transform: uppercase; margin-bottom: 5px;
+    }
+    .section-title {
+        color: #1b2d46; font-size: 1.28rem; font-weight: 720;
+        letter-spacing: -.25px; margin: 0 0 5px 0;
+    }
+    .section-help { color: #718096; font-size: .9rem; margin: 0 0 14px 0; }
+    [data-testid="stFileUploader"] {
+        background: #f8fbff; border: 1.5px dashed #b9cbe2;
+        border-radius: 12px; padding: 10px 10px 5px 10px;
+    }
+    [data-testid="stFileUploader"] section { border: 0; }
+    [data-testid="stFileUploader"] button {
+        border-radius: 8px; border: 1px solid #c8d7eb;
+        color: #214c83; background: white; font-weight: 650;
+    }
+    [data-testid="stFileUploader"] button:hover { border-color: #3478df; color: #1d5fba; }
+    [data-testid="stTextInput"] input {
+        border-radius: 10px; border: 1px solid #d5dfeb;
+        background: white; min-height: 47px;
+    }
+    [data-testid="stTextInput"] input:focus {
+        border-color: #4b83d1; box-shadow: 0 0 0 2px rgba(75,131,209,.12);
+    }
+    [data-testid="stButton"] button[kind="primary"] {
+        min-height: 3.25rem; border-radius: 11px;
+        background: linear-gradient(100deg, #173f70, #286bd0);
+        border: 0; font-weight: 700; letter-spacing: .1px;
+        box-shadow: 0 7px 16px rgba(37,99,235,.18);
+    }
+    [data-testid="stButton"] button[kind="primary"]:hover {
+        background: linear-gradient(100deg, #12345d, #1e5cba);
+        box-shadow: 0 9px 20px rgba(37,99,235,.24);
+    }
+    [data-testid="stDownloadButton"] button {
+        border-radius: 10px; font-weight: 650; min-height: 2.8rem;
+    }
+    [data-testid="stAlert"] { border-radius: 10px; }
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        background: rgba(255,255,255,.92); border-color: #e0e8f2;
+        border-radius: 16px; box-shadow: 0 5px 18px rgba(28,48,75,.045);
+    }
+    .tiny-note { color: #7b8798; font-size: .82rem; line-height: 1.5; }
+    .step-chip {
+        display: inline-block; background: #eaf1fb; color: #28558b;
+        border: 1px solid #d7e4f5; border-radius: 999px;
+        padding: 4px 10px; font-size: .76rem; font-weight: 700;
+        margin-bottom: 12px;
+    }
+    hr { border-color: #e0e7f0; }
+    @media (max-width: 700px) {
+        .block-container { padding-top: 1.1rem; }
+        .brand-mark { width: 52px; height: 52px; flex-basis: 52px; border-radius: 15px; }
+    }
+</style>
 
-st.info(
-    "Upload the employer's technical specifications and the bidder's technical "
-    "proposal below. The application will extract requirements, compare bidder "
-    "evidence and prepare a reviewable compliance matrix."
-)
+<div class="brand-row">
+  <div class="brand-mark" aria-label="Technical compliance logo">
+    <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M24 4.5L39 10V21.5C39 31.2 32.8 39.2 24 43.5C15.2 39.2 9 31.2 9 21.5V10L24 4.5Z" stroke="white" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M16.5 23.5L21.5 28.5L32 17.5" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div>
+    <h1 class="brand-title">Technical Bid Scrutiny</h1>
+    <p class="brand-subtitle">A clearer way to review technical compliance, evidence and deviations.</p>
+  </div>
+</div>
+<div class="hero-note">
+  <strong>Welcome to your technical review workspace.</strong><br>
+  Upload the employer's requirements and the bidder's proposal. The system will identify requirements,
+  locate supporting evidence and prepare an Excel compliance matrix for your technical review.
+</div>
+""", unsafe_allow_html=True)
 
+st.markdown('<div class="section-kicker">Project details</div>', unsafe_allow_html=True)
 project_name = st.text_input(
     "Project / tender name",
-    placeholder="Enter project name or tender reference",
+    placeholder="e.g. Supply and installation of fire protection system — Tender No. 24/2026",
+    label_visibility="collapsed",
 )
+st.markdown('<div class="tiny-note">Add a project name or tender reference so it appears in your exported report.</div>', unsafe_allow_html=True)
+st.write("")
 
-left_column, right_column = st.columns(2)
+left_column, right_column = st.columns(2, gap="large")
 
 with left_column:
-    st.subheader("1. Employer technical specifications")
-    employer_files = st.file_uploader(
-        "Upload employer requirement documents",
-        type=["pdf", "docx", "xlsx", "png", "jpg", "jpeg", "tif", "tiff", "bmp"],
-        accept_multiple_files=True,
-        key="employer_uploads",
-        help="You may upload multiple files. Legacy .doc and .xls are not supported.",
-    )
-    st.caption(
-        "Examples: technical specifications, scope of work, equipment schedules "
-        "and employer requirement documents."
-    )
+    with st.container(border=True):
+        st.markdown('<span class="step-chip">STEP 01 · EMPLOYER</span>', unsafe_allow_html=True)
+        st.markdown('<div class="section-title">Required technical specifications</div>', unsafe_allow_html=True)
+        st.markdown('<p class="section-help">What does the employer require?</p>', unsafe_allow_html=True)
+        employer_files = st.file_uploader(
+            "Add employer documents",
+            type=["pdf", "docx", "xlsx", "png", "jpg", "jpeg", "tif", "tiff", "bmp"],
+            accept_multiple_files=True,
+            key="employer_uploads",
+            help="Upload technical specifications, scope of work, schedules and employer requirements.",
+        )
+        st.markdown('<p class="tiny-note">Examples: technical specifications · scope of work · equipment schedules</p>', unsafe_allow_html=True)
+        if employer_files:
+            st.success(f"{len(employer_files)} employer file(s) ready")
+        else:
+            st.caption("No employer documents added yet.")
 
 with right_column:
-    st.subheader("2. Bidder technical proposal")
-    bidder_files = st.file_uploader(
-        "Upload bidder proposal documents",
-        type=["pdf", "docx", "xlsx", "png", "jpg", "jpeg", "tif", "tiff", "bmp"],
-        accept_multiple_files=True,
-        key="bidder_uploads",
-        help="You may upload multiple files. Legacy .doc and .xls are not supported.",
-    )
-    st.caption(
-        "Examples: technical proposal, compliance statement, datasheets, "
-        "equipment schedules and responsibility matrix."
-    )
+    with st.container(border=True):
+        st.markdown('<span class="step-chip">STEP 02 · BIDDER</span>', unsafe_allow_html=True)
+        st.markdown('<div class="section-title">Bidder technical proposal</div>', unsafe_allow_html=True)
+        st.markdown('<p class="section-help">What has the bidder offered?</p>', unsafe_allow_html=True)
+        bidder_files = st.file_uploader(
+            "Add bidder documents",
+            type=["pdf", "docx", "xlsx", "png", "jpg", "jpeg", "tif", "tiff", "bmp"],
+            accept_multiple_files=True,
+            key="bidder_uploads",
+            help="Upload the proposal, compliance statement, datasheets and responsibility matrix.",
+        )
+        st.markdown('<p class="tiny-note">Examples: technical proposal · datasheets · compliance statement</p>', unsafe_allow_html=True)
+        if bidder_files:
+            st.success(f"{len(bidder_files)} bidder file(s) ready")
+        else:
+            st.caption("No bidder documents added yet.")
 
-if employer_files:
-    st.success(f"{len(employer_files)} employer file(s) selected.")
-if bidder_files:
-    st.success(f"{len(bidder_files)} bidder file(s) selected.")
-
-st.divider()
-
+st.write("")
+st.markdown('<div class="section-kicker">Ready to review?</div>', unsafe_allow_html=True)
+st.markdown('<div class="tiny-note">Once both document sets are uploaded, generate a preliminary compliance matrix for human verification.</div>', unsafe_allow_html=True)
 run_button = st.button(
-    "🔎 Generate Compliance Matrix",
+    "Generate compliance matrix  →",
     type="primary",
     use_container_width=True,
     disabled=not (employer_files and bidder_files),
@@ -665,7 +783,7 @@ if run_button:
 if "scrutiny_rows" in st.session_state:
     rows = st.session_state["scrutiny_rows"]
     st.divider()
-    st.header("3. Compliance matrix results")
+    st.header("03 · Compliance matrix results")
     st.success(f"Assessment completed: {len(rows)} requirement(s).")
 
     dataframe = pd.DataFrame(rows)
@@ -684,7 +802,7 @@ if "scrutiny_rows" in st.session_state:
     )
 
     st.download_button(
-        "⬇️ Download detailed Excel compliance matrix",
+        "Download detailed Excel compliance matrix",
         data=build_workbook(
             rows,
             st.session_state.get("project_name", "Unnamed tender"),

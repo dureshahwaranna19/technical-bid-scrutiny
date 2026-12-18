@@ -1,4 +1,4 @@
-# Technical Bid Scrutiny V1.1
+# Technical Bid Scrutiny V1.2
 
 A Streamlit application for preliminary AI-assisted comparison of employer technical requirements and bidder technical proposals.
 
@@ -34,3 +34,8 @@ PDF, DOCX, XLSX, PNG, JPG/JPEG, TIFF, BMP. Legacy DOC/XLS need conversion.
 - Bidder evidence matching uses lexical retrieval, not a full semantic vector database.
 - AI findings must be reviewed by a qualified human evaluator.
 - Do not upload confidential tender material to external AI services without organisational approval.
+
+
+## V1.2 interface update
+
+The main page now uses a modern engineering-dashboard layout, a custom shield-check brand mark, clearer upload cards, improved spacing, and a more prominent Generate Compliance Matrix action. The document-analysis workflow and existing Streamlit Secrets configuration are unchanged.
