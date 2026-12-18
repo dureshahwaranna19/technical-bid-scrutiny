@@ -17,7 +17,7 @@ from PIL import Image
 
 st.set_page_config(
     page_title="Technical Bid Scrutiny",
-    page_icon="🛡️",
+    page_icon="📐",
     layout="wide",
 )
 
@@ -483,110 +483,113 @@ def build_workbook(rows: List[Dict[str, Any]], project_name: str) -> bytes:
 st.markdown("""
 <style>
     :root {
-        --ink: #17243a;
-        --muted: #68778c;
-        --navy: #17365d;
-        --blue: #2563eb;
-        --pale: #eef5ff;
-        --line: #dce5f0;
-        --surface: #ffffff;
+        --ink: #292D27;
+        --muted: #646B60;
+        --forest: #35483B;
+        --leaf: #607A5B;
+        --terracotta: #9C432B;
+        --terracotta-hover: #823722;
+        --canvas: #F4F1E8;
+        --surface: #FFFEFA;
+        --sage: #EEF1E8;
+        --line: #DEDCCF;
+        --gold: #C69A4A;
     }
     .stApp {
-        background: linear-gradient(180deg, #f5f8fc 0%, #f8fafc 48%, #f3f6fa 100%);
+        background: radial-gradient(ellipse at 8% 0%, #E8EDE3 0%, transparent 34%),
+                    linear-gradient(180deg, #F4F1E8 0%, #F8F6F0 52%, #F1EEE5 100%);
         color: var(--ink);
+        font-family: 'DM Sans', 'Inter', sans-serif;
     }
-    [data-testid="stHeader"] { background: rgba(245,248,252,0.86); }
-    .block-container {
-        max-width: 1420px;
-        padding-top: 2.2rem;
-        padding-bottom: 3rem;
-    }
-    .brand-row {
-        display: flex; align-items: center; gap: 18px;
-        margin: 0 0 5px 0;
-    }
+    [data-testid="stHeader"] { background: rgba(244,241,232,.88); }
+    .block-container { max-width: 1420px; padding-top: 2.15rem; padding-bottom: 3rem; }
+    .brand-row { display:flex; align-items:center; gap:18px; margin:0 0 7px 0; }
     .brand-mark {
-        width: 62px; height: 62px; flex: 0 0 62px;
-        display: grid; place-items: center;
-        border-radius: 18px;
-        background: linear-gradient(145deg, #17365d, #2563eb);
-        box-shadow: 0 9px 22px rgba(37,99,235,.18);
+        width:66px; height:66px; flex:0 0 66px; display:grid; place-items:center;
+        border-radius:20px; background:linear-gradient(145deg,#35483B,#607A5B);
+        box-shadow:0 10px 24px rgba(53,72,59,.20); border:1px solid rgba(255,255,255,.35);
     }
-    .brand-title {
-        color: #17243a; font-size: clamp(2rem, 4vw, 2.8rem);
-        font-weight: 750; letter-spacing: -1.3px; line-height: 1.12;
-        margin: 0;
-    }
-    .brand-subtitle { color: #68778c; font-size: 1.02rem; margin: 7px 0 0 0; }
+    .brand-title { color:#292D27; font-size:clamp(2rem,4vw,2.85rem); font-weight:780;
+        letter-spacing:-1.45px; line-height:1.1; margin:0; }
+    .brand-subtitle { color:#646B60; font-size:1.02rem; margin:8px 0 0 0; }
     .hero-note {
-        background: linear-gradient(105deg, #eaf2ff, #f1f6ff);
-        border: 1px solid #d8e6fb; border-left: 4px solid #3478df;
-        border-radius: 13px; padding: 17px 20px; margin: 23px 0 24px 0;
-        color: #29496f; font-size: 1rem; line-height: 1.6;
+        background:linear-gradient(110deg,#E9EEE5 0%,#F5EEE3 100%);
+        border:1px solid #D9DFD2; border-left:5px solid #607A5B; border-radius:15px;
+        padding:18px 21px; margin:24px 0 25px 0; color:#35483B;
+        font-size:1rem; line-height:1.65;
     }
-    .section-kicker {
-        color: #3972c6; font-size: .75rem; font-weight: 750;
-        letter-spacing: .11em; text-transform: uppercase; margin-bottom: 5px;
+    .section-kicker { color:#8E4B32; font-size:.74rem; font-weight:800;
+        letter-spacing:.13em; text-transform:uppercase; margin-bottom:6px; }
+    .section-title { color:#35483B; font-size:1.3rem; font-weight:760;
+        letter-spacing:-.3px; margin:0 0 5px 0; }
+    .section-help { color:#646B60; font-size:.92rem; margin:0 0 14px 0; }
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background:rgba(255,254,250,.96); border:1px solid #DEDCCF;
+        border-radius:18px; box-shadow:0 8px 24px rgba(50,58,45,.055);
+        padding:3px;
     }
-    .section-title {
-        color: #1b2d46; font-size: 1.28rem; font-weight: 720;
-        letter-spacing: -.25px; margin: 0 0 5px 0;
-    }
-    .section-help { color: #718096; font-size: .9rem; margin: 0 0 14px 0; }
     [data-testid="stFileUploader"] {
-        background: #f8fbff; border: 1.5px dashed #b9cbe2;
-        border-radius: 12px; padding: 10px 10px 5px 10px;
+        background:#F7F8F3; border:1.5px dashed #AEB9A8;
+        border-radius:13px; padding:11px 11px 6px 11px;
     }
-    [data-testid="stFileUploader"] section { border: 0; }
+    [data-testid="stFileUploader"] section { border:0; }
     [data-testid="stFileUploader"] button {
-        border-radius: 8px; border: 1px solid #c8d7eb;
-        color: #214c83; background: white; font-weight: 650;
+        border-radius:9px; border:1px solid #AEB9A8; color:#35483B !important;
+        background:#FFFEFA; font-weight:700;
     }
-    [data-testid="stFileUploader"] button:hover { border-color: #3478df; color: #1d5fba; }
+    [data-testid="stFileUploader"] button:hover { border-color:#607A5B; background:#EEF1E8; }
     [data-testid="stTextInput"] input {
-        border-radius: 10px; border: 1px solid #d5dfeb;
-        background: white; min-height: 47px;
+        border-radius:11px; border:1px solid #D5D7CB; background:#FFFEFA;
+        color:#292D27; min-height:49px;
     }
     [data-testid="stTextInput"] input:focus {
-        border-color: #4b83d1; box-shadow: 0 0 0 2px rgba(75,131,209,.12);
+        border-color:#607A5B; box-shadow:0 0 0 3px rgba(96,122,91,.15);
     }
     [data-testid="stButton"] button[kind="primary"] {
-        min-height: 3.25rem; border-radius: 11px;
-        background: linear-gradient(100deg, #173f70, #286bd0);
-        border: 0; font-weight: 700; letter-spacing: .1px;
-        box-shadow: 0 7px 16px rgba(37,99,235,.18);
+        min-height:3.65rem; border-radius:12px;
+        background:#9C432B !important; border:1px solid #823722 !important;
+        color:#FFFFFF !important; font-size:1.08rem !important;
+        font-weight:800 !important; letter-spacing:.15px;
+        box-shadow:0 8px 18px rgba(156,67,43,.22);
+        text-shadow:none !important;
+    }
+    [data-testid="stButton"] button[kind="primary"] p {
+        color:#FFFFFF !important; font-size:1.08rem !important; font-weight:800 !important;
     }
     [data-testid="stButton"] button[kind="primary"]:hover {
-        background: linear-gradient(100deg, #12345d, #1e5cba);
-        box-shadow: 0 9px 20px rgba(37,99,235,.24);
+        background:#823722 !important; border-color:#71301F !important;
+        color:#FFFFFF !important; box-shadow:0 10px 22px rgba(130,55,34,.27);
+    }
+    [data-testid="stButton"] button[kind="primary"]:disabled {
+        background:#C9BDB4 !important; border-color:#C9BDB4 !important;
+        color:#FFFFFF !important; opacity:1;
     }
     [data-testid="stDownloadButton"] button {
-        border-radius: 10px; font-weight: 650; min-height: 2.8rem;
+        border-radius:11px; font-weight:700; min-height:2.9rem;
+        background:#35483B; color:#FFFFFF; border:1px solid #35483B;
     }
-    [data-testid="stAlert"] { border-radius: 10px; }
-    div[data-testid="stVerticalBlockBorderWrapper"] {
-        background: rgba(255,255,255,.92); border-color: #e0e8f2;
-        border-radius: 16px; box-shadow: 0 5px 18px rgba(28,48,75,.045);
-    }
-    .tiny-note { color: #7b8798; font-size: .82rem; line-height: 1.5; }
-    .step-chip {
-        display: inline-block; background: #eaf1fb; color: #28558b;
-        border: 1px solid #d7e4f5; border-radius: 999px;
-        padding: 4px 10px; font-size: .76rem; font-weight: 700;
-        margin-bottom: 12px;
-    }
-    hr { border-color: #e0e7f0; }
-    @media (max-width: 700px) {
-        .block-container { padding-top: 1.1rem; }
-        .brand-mark { width: 52px; height: 52px; flex-basis: 52px; border-radius: 15px; }
+    [data-testid="stDownloadButton"] button:hover { background:#26382D; color:#FFFFFF; }
+    [data-testid="stAlert"] { border-radius:11px; }
+    .tiny-note { color:#646B60; font-size:.83rem; line-height:1.55; }
+    .step-chip { display:inline-block; background:#EEF1E8; color:#35483B;
+        border:1px solid #D9DFD2; border-radius:999px; padding:5px 11px;
+        font-size:.75rem; font-weight:800; letter-spacing:.045em; margin-bottom:12px; }
+    hr { border-color:#DEDCCF; }
+    @media (max-width:700px) {
+        .block-container { padding-top:1.1rem; }
+        .brand-mark { width:54px; height:54px; flex-basis:54px; border-radius:16px; }
+        .brand-title { letter-spacing:-.8px; }
     }
 </style>
 
 <div class="brand-row">
-  <div class="brand-mark" aria-label="Technical compliance logo">
-    <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M24 4.5L39 10V21.5C39 31.2 32.8 39.2 24 43.5C15.2 39.2 9 31.2 9 21.5V10L24 4.5Z" stroke="white" stroke-width="2.6" stroke-linejoin="round"/>
-      <path d="M16.5 23.5L21.5 28.5L32 17.5" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <div class="brand-mark" aria-label="Technical Bid Scrutiny mark">
+    <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="24" cy="24" r="17.2" stroke="#FFFFFF" stroke-width="1.8" opacity=".92"/>
+      <circle cx="24" cy="24" r="3.1" fill="#D9B56B" stroke="#FFFFFF" stroke-width="1.2"/>
+      <path d="M24 6.8V15M24 33V41.2M6.8 24H15M33 24H41.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M24 12.8L29.4 24L24 35.2L18.6 24L24 12.8Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M27.4 20.5L31.1 16.8" stroke="#D9B56B" stroke-width="2" stroke-linecap="round"/>
     </svg>
   </div>
   <div>
@@ -595,7 +598,7 @@ st.markdown("""
   </div>
 </div>
 <div class="hero-note">
-  <strong>Welcome to your technical review workspace.</strong><br>
+  <strong>Your technical review workspace.</strong><br>
   Upload the employer's requirements and the bidder's proposal. The system will identify requirements,
   locate supporting evidence and prepare an Excel compliance matrix for your technical review.
 </div>
